@@ -1,0 +1,467 @@
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+}
+
+:root {
+    --primary: #e91e63;
+    --accent: #c2185b;
+    --background: #ffe6eb;
+    --text-dark: #333;
+    --white: #fff;
+    --shadow: 0 6px 18px rgba(0, 0, 0, 0.1);
+}
+
+/* -------- General -------- */
+body {
+    background: var(--background);
+    min-height: 100vh;
+}
+
+/* -------- Form Container -------- */
+.form-container {
+    width: 100%;
+    max-width: 700px;
+    margin: auto;
+    padding: 20px;
+}
+
+/* ✅ Login Form */
+.login {
+    background: var(--white);
+    padding: 2.5rem;
+    border-radius: 12px;
+    box-shadow: var(--shadow);
+    width: 100%;
+    margin-top: 120px;
+    /* login page ke liye zyada gap */
+}
+
+/* ✅ Register Form */
+.register {
+    background: var(--white);
+    padding: 2.5rem;
+    border-radius: 12px;
+    box-shadow: var(--shadow);
+    width: 100%;
+    margin-top: 80px;
+    /* register page ke liye thoda kam gap */
+}
+
+.register h2,
+.login h2 {
+    text-align: center;
+    color: var(--primary);
+    margin-bottom: 2rem;
+    font-size: 26px;
+    font-weight: bold;
+}
+
+/* Grid Layout */
+.form-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 1.5rem;
+}
+
+.form-grid .full-width {
+    grid-column: span 2;
+}
+
+/* Input Fields */
+.input-field p {
+    font-weight: 600;
+    margin-bottom: 0.5rem;
+    color: var(--text-dark);
+    font-size: 15px;
+}
+
+.input-field p span {
+    color: red;
+}
+
+.box {
+    width: 100%;
+    padding: 0.9rem 1rem;
+    border-radius: 6px;
+    border: 1px solid #ccc;
+    font-size: 15px;
+    transition: 0.3s;
+}
+
+.box:focus {
+    border-color: var(--primary);
+    box-shadow: 0 0 6px rgba(233, 30, 99, 0.3);
+    outline: none;
+}
+
+/* Links */
+.link {
+    text-align: center;
+    font-size: 14px;
+    color: var(--text-dark);
+}
+
+.link a {
+    color: var(--primary);
+    font-weight: bold;
+    text-decoration: none;
+}
+
+.link a:hover {
+    text-decoration: underline;
+    color: var(--accent);
+}
+
+/* Buttons */
+.btn {
+    background: var(--primary);
+    color: #fff;
+    padding: 1rem;
+    border-radius: 8px;
+    font-size: 16px;
+    cursor: pointer;
+    border: none;
+    width: 100%;
+    font-weight: bold;
+    transition: 0.3s;
+    text-align: center;
+    display: inline-block;
+}
+
+.btn:hover {
+    background: var(--accent);
+}
+
+.flex-btn {
+    display: flex;
+    justify-content: center;
+    gap: 15px;
+}
+
+.flex-btn .btn {
+    flex: 1;
+    padding: 12px;
+    font-size: 15px;
+    font-weight: 600;
+}
+
+/* -------- Header -------- */
+header {
+    width: 100%;
+    height: 70px;
+    background: var(--white);
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 0 2rem;
+    box-shadow: var(--shadow);
+    position: fixed;
+    top: 0;
+    left: 0;
+    z-index: 1000;
+}
+
+header .logo img {
+    height: 50px;
+}
+
+header .right {
+    display: flex;
+    align-items: center;
+    gap: 1.5rem;
+}
+
+header .right i {
+    font-size: 22px;
+    color: var(--primary);
+    cursor: pointer;
+}
+
+/* -------- Profile Dropdown -------- */
+.profile-detail {
+    position: absolute;
+    top: 80px;
+    right: 20px;
+    background: var(--white);
+    padding: 1.5rem;
+    border-radius: 10px;
+    box-shadow: var(--shadow);
+    width: 250px;
+    display: none;
+}
+
+.profile-detail.active {
+    display: block;
+}
+
+.profile img {
+    border-radius: 50%;
+    margin-bottom: 1rem;
+}
+
+.profile p {
+    text-align: center;
+    font-weight: bold;
+    color: var(--text-dark);
+    margin-bottom: 1rem;
+}
+
+/* -------- Sidebar -------- */
+.sidebar-container {
+    width: 250px;
+    background: var(--white);
+    padding: 2rem 1rem;
+    position: fixed;
+    top: 70px;
+    left: 0;
+    bottom: 0;
+    box-shadow: var(--shadow);
+}
+
+.sidebar .profile {
+    text-align: center;
+    margin-bottom: 2rem;
+}
+
+.sidebar .profile img {
+    width: 100px;
+    height: 100px;
+    object-fit: cover;
+    border-radius: 50%;
+    border: 2px solid var(--primary);
+    margin-bottom: 0.5rem;
+}
+
+.sidebar .profile p {
+    font-weight: bold;
+    color: var(--primary);
+    text-transform: uppercase;
+}
+
+.sidebar h5 {
+    margin: 1rem 0;
+    font-size: 14px;
+    color: var(--text-dark);
+    font-weight: bold;
+}
+
+.sidebar ul {
+    list-style: none;
+}
+
+.sidebar ul li {
+    margin: 10px 0;
+}
+
+.sidebar ul li a {
+    display: flex;
+    align-items: center;
+    text-decoration: none;
+    font-size: 14px;
+    color: var(--text-dark);
+    padding: 10px;
+    border-radius: 6px;
+    transition: 0.3s;
+}
+
+.sidebar ul li a i {
+    font-size: 18px;
+    margin-right: 12px;
+    color: var(--primary);
+}
+
+.sidebar ul li a:hover {
+    background: var(--primary);
+    color: #fff;
+}
+
+.sidebar ul li a:hover i {
+    color: #fff;
+}
+
+/* -------- Social Links -------- */
+.social-links {
+    text-align: center;
+    margin-top: 2rem;
+}
+
+.social-links a {
+    margin: 0 5px;
+    font-size: 20px;
+    color: var(--primary);
+    transition: 0.3s;
+}
+
+.social-links a:hover {
+    color: var(--accent);
+}
+
+/* -------- Layout Fix -------- */
+html,
+body {
+    height: 100%;
+}
+
+.main-container {
+    margin-top: 90px;
+    margin-left: 250px;
+    padding: 20px;
+}
+
+/* -------- Dashboard Section -------- */
+.dashboard {
+    flex: 1;
+    padding: 20px;
+}
+
+.dashboard h1 {
+    text-align: center;
+    font-size: 28px;
+    font-weight: bold;
+    color: var(--primary);
+    margin-bottom: 30px;
+}
+
+.dashboard .box-container {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+    gap: 20px;
+}
+
+/* Dashboard Cards */
+.dashboard-box {
+    background: #fff;
+    border-radius: 12px;
+    padding: 25px 20px;
+    box-shadow: var(--shadow);
+    text-align: center;
+    transition: transform 0.3s ease;
+}
+
+.dashboard-box:hover {
+    transform: translateY(-5px);
+}
+
+.dashboard-box h3 {
+    font-size: 28px;
+    margin: 10px 0;
+    color: var(--primary);
+}
+
+.dashboard-box p {
+    font-size: 15px;
+    color: var(--text-dark);
+    margin-bottom: 10px;
+}
+
+.dashboard-box .btn {
+    display: inline-block;
+    margin-top: 10px;
+    padding: 10px 18px;
+    background: var(--primary);
+    color: #fff;
+    border-radius: 6px;
+    text-decoration: none;
+    font-weight: 600;
+    transition: 0.3s;
+}
+
+.dashboard-box .btn:hover {
+    background: var(--accent);
+}
+
+/* -------- Post Editor -------- */
+.post-editor {
+    width: 100%;
+    max-width: 900px;
+    background: #fff;
+    padding: 2rem;
+    border-radius: 16px;
+    box-shadow: var(--shadow);
+    margin: auto;
+}
+
+.post-editor .heading {
+    text-align: center;
+    margin-bottom: -4rem;
+}
+
+.post-editor .heading h1 {
+    font-size: 28px;
+    font-weight: bold;
+    color: var(--primary);
+    margin-bottom: 3px;
+    text-transform: capitalize;
+}
+
+.post-editor .heading img {
+    height: 40px;
+    margin: auto;
+    display: block;
+}
+
+/* ==== Recipes Table Wrapper ==== */
+.recipes-table-wrapper {
+    margin-top: 20px;
+    background: #fff;
+    border-radius: 10px;
+    box-shadow: 0 2px 6px rgba(0, 0, 0, 0.1);
+    overflow: hidden;
+    /* ✅ corners clip karne ke liye */
+}
+
+/* ==== Recipes Table ==== */
+.recipes-table {
+    width: 100%;
+    border-spacing: 0;
+    /* ✅ spacing zero */
+    border-collapse: separate;
+    /* ✅ collapse hataya */
+}
+
+/* Header */
+.recipes-table thead {
+    background: #ff6b35;
+    color: #fff;
+    text-transform: uppercase;
+    letter-spacing: 0.5px;
+    font-size: 13px;
+}
+
+.recipes-table th,
+.recipes-table td {
+    padding: 12px 15px;
+    text-align: left;
+    font-size: 14px;
+    border-bottom: 1px solid #eee;
+    vertical-align: top;
+}
+
+/* Hover rows */
+.recipes-table tbody tr {
+    transition: background 0.2s ease;
+}
+
+.recipes-table tbody tr:hover {
+    background: #f9f9f9;
+}
+
+/* Images */
+.recipes-table img {
+    width: 70px;
+    height: 70px;
+    object-fit: cover;
+    border-radius: 5px;
+    border: 1px solid #ddd;
+}
+
+/* Ellipsis for long text */
+.recipes-table td {
+    max-width: 200px;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+}

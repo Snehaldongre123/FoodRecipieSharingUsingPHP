@@ -1,0 +1,133 @@
+/* -------- Product View Page -------- */
+.product-view-container {
+    margin-top: 120px;
+    margin-left: 250px;
+    padding: 20px;
+}
+
+.product-view-container .heading {
+    text-align: center;
+    margin-bottom: 2rem;
+}
+
+.product-view-container .heading h1 {
+    font-size: 28px;
+    font-weight: bold;
+    color: #e91e63;
+    margin-bottom: 10px;
+}
+
+.product-view-container .heading img {
+    height: 40px;
+    margin: auto;
+    display: block;
+}
+
+/* Product grid – 2 fixed columns */
+.product-grid {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    /* Always 2 columns */
+    gap: 30px;
+}
+
+/* Product card */
+.product-card {
+    background: #fff;
+    border-radius: 12px;
+    box-shadow: 0 6px 18px rgba(0, 0, 0, 0.1);
+    overflow: hidden;
+    transition: transform 0.3s ease;
+    position: relative;
+}
+
+.product-card:hover {
+    transform: translateY(-6px);
+}
+
+/* Product Image */
+.product-card img.image {
+    width: 100%;
+    aspect-ratio: 4 / 3;
+    /* rectangle ratio instead of square */
+    object-fit: cover;
+    border-bottom: 1px solid #eee;
+}
+
+/* Status badge */
+.product-card .status {
+    position: absolute;
+    top: 15px;
+    left: 15px;
+    font-size: 12px;
+    font-weight: 600;
+    text-transform: uppercase;
+    padding: 5px 12px;
+    border-radius: 6px;
+    background: rgba(255, 255, 255, 0.9);
+}
+
+/* Price badge */
+.product-card .price {
+    position: absolute;
+    top: 15px;
+    right: 15px;
+    background: #e91e63;
+    color: #fff;
+    font-weight: bold;
+    padding: 10px 14px;
+    border-radius: 50%;
+    font-size: 14px;
+}
+
+/* Content */
+.product-card .content {
+    padding: 20px 15px;
+    text-align: center;
+}
+
+.product-card .title {
+    font-size: 18px;
+    font-weight: bold;
+    color: #333;
+    margin-bottom: 15px;
+}
+
+/* Buttons */
+.product-card .flex-btn {
+    display: flex;
+    justify-content: center;
+    gap: 10px;
+    flex-wrap: wrap;
+}
+
+.product-card .btn {
+    flex: 1;
+    min-width: 80px;
+    padding: 10px;
+    font-size: 14px;
+    border-radius: 6px;
+    border: none;
+    cursor: pointer;
+    font-weight: 600;
+    background: #e91e63;
+    color: #fff;
+    transition: 0.3s;
+    text-decoration: none;
+    text-align: center;
+}
+
+.product-card .btn:hover {
+    background: #c2185b;
+}
+
+/* Empty State */
+.product-view-container .empty {
+    text-align: center;
+    padding: 50px;
+    background: #fff;
+    border-radius: 12px;
+    box-shadow: 0 6px 18px rgba(0, 0, 0, 0.1);
+    font-size: 16px;
+    color: #555;
+}
